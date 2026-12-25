@@ -20,9 +20,11 @@ export const metadata: Metadata = {
 
 type SpeakingEvent = {
   name: string;
-  date: string;
+  date: string; // ISO YYYY-MM-DD
   location: string;
   url: string;
+  talkTitles?: string[];
+  format?: "In person" | "Virtual" | "Hybrid";
 };
 
 type PastEngagement = {
@@ -372,12 +374,17 @@ export default function SpeakingPage() {
         <h2 id="events-heading">Upcoming events</h2>
         {upcomingEvents.length ? (
           <ul className="hub-list">
-            {upcomingEvents.map((event) => (
-              <li key={event.url}><div><strong>{event.name}</strong><p>{event.date} · {event.location}</p></div><a className="text-link" href={event.url}>Event details →</a></li>
+            {[...upcomingEvents].sort((a, b) => a.date.localeCompare(b.date)).map((event) => (
+              <li key={event.url}>
+                <div><strong>{event.name}</strong><p><time dateTime={event.date}>{displayDate(event.date)}</time> · {event.location}{event.format ? " · " + event.format : ""}</p>
+                  {event.talkTitles?.length ? <ul className="hub-talk-list">{event.talkTitles.map((title) => <li key={title}>{title}</li>)}</ul> : null}
+                </div>
+                <a className="text-link" href={event.url}>Event details →</a>
+              </li>
             ))}
           </ul>
         ) : (
-          <p>New speaking dates will be listed here when confirmed.</p>
+          <div className="hub-precon-note"><strong>2027 speaking calendar</strong><p>New speaking engagements will be listed here as dates and sessions are confirmed.</p></div>
         )}
       </section>
 
