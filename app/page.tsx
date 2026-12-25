@@ -5,10 +5,10 @@ const SPEAKING_URL =
   "https://raw.githubusercontent.com/thepeterdoyle/thepeterdoyle-com/main/peter-doyle-speaking.JPEG";
 
 const proof = [
-  { value: "10+", label: "Years in data & analytics" },
-  { value: "$250K+", label: "Documented annual business impact" },
-  { value: "~300%", label: "Query efficiency improvement" },
-  { value: "19", label: "SQL conference presentations" },
+  { value: "$250K+", label: "Estimated annual business impact from one redesigned workflow" },
+  { value: "75%", label: "Reduction in data processing volume through SQL optimization" },
+  { value: "10+ years", label: "Turning complex data into actionable business decisions" },
+  { value: "19", label: "Technical conference and community sessions taught" },
 ];
 
 const operatingModel = [
