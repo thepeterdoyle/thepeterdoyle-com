@@ -33,6 +33,7 @@ type PastEngagement = {
   city: string;
   state: string;
   date: string | null;
+  recordingPublished?: string;
   titles: string[];
   url: string;
   virtual: boolean;
@@ -214,6 +215,7 @@ const pastEngagements: PastEngagement[] = [
     "city": "Online",
     "state": "",
     "date": null,
+    "recordingPublished": "2024-12-11",
     "titles": [
       "How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less"
     ],
@@ -242,6 +244,10 @@ function displayDate(value: string | null) {
   return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(value + "T00:00:00Z"));
 }
 
+function engagementDateLabel(event: PastEngagement) {
+  return event.date ? displayDate(event.date) : event.recordingPublished ? `Recording published ${displayDate(event.recordingPublished)}` : "Date not listed";
+}
+
 const talkCatalog = [
   { id: "fundamentals", title: "SQL Fundamentals", category: "SQL · Pre-conference workshop", summary: "An introductory SQL workshop focused on building a solid foundation for learning and applying SQL.", match: "SQL Fundamentals" },
   { id: "pivot", title: "Become a T-SQL Pivoting Ninja", category: "SQL · Data transformation", summary: "Turn rows into columns with PIVOT and reverse the transformation with UNPIVOT. Visual, demo-heavy examples explore aggregate columns, totals, ROLLUP and CUBE.", match: "Become a T-SQL Pivoting Ninja" },
@@ -261,14 +267,14 @@ function TalkCatalog() {
       <p className="section-kicker">{talk.category}</p>
       <h3>{talk.title}</h3><p>{talk.summary}</p>
       <details><summary>{appearances.length} {appearances.length === 1 ? "appearance" : "appearances"} in the archive</summary>
-        <ul>{appearances.map((event) => <li key={event.id}><a href={`#event-${event.id}`}>{event.id === "pass-summit" ? "PASS Summit" : event.city}{event.virtual ? " · Virtual" : ", " + event.state} · {displayDate(event.date)}</a></li>)}</ul>
+        <ul>{appearances.map((event) => <li key={event.id}><a href={`#event-${event.id}`}>{event.id === "pass-summit" ? "PASS Summit" : event.city}{event.virtual ? " · Virtual" : ", " + event.state} · {engagementDateLabel(event)}</a></li>)}</ul>
       </details>
     </article>;
   })}</div>;
 }
 
 function EngagementCard({ event }: { event: PastEngagement }) {
-  return <li id={`event-${event.id}`} className="hub-engagement"><div className="hub-event-meta"><span className="hub-location">{event.virtual ? (event.city === "Online" ? "Virtual" : event.city + " · Virtual") : event.city + ", " + event.state}</span><span>{event.event} · {displayDate(event.date)}</span></div><div><ul className="hub-talk-list">{event.titles.map((title) => <li key={title}>{findTalk(title) ? <a href={`#talk-${findTalk(title)?.id}`}>{title}</a> : title}</li>)}</ul><a className="text-link" href={event.url}>{event.id === "pass-summit" ? "Watch the Summit recording" : "Archived event schedule"} →</a></div></li>;
+  return <li id={`event-${event.id}`} className="hub-engagement"><div className="hub-event-meta"><span className="hub-location">{event.virtual ? (event.city === "Online" ? "Virtual" : event.city + " · Virtual") : event.city + ", " + event.state}</span><span>{event.event} · {engagementDateLabel(event)}</span></div><div><ul className="hub-talk-list">{event.titles.map((title) => <li key={title}>{findTalk(title) ? <a href={`#talk-${findTalk(title)?.id}`}>{title}</a> : title}</li>)}</ul><a className="text-link" href={event.url}>{event.id === "pass-summit" ? "Watch the Summit recording" : "Archived event schedule"} →</a></div></li>;
 }
 
 function SpeakingMap() {
@@ -320,7 +326,7 @@ function SpeakingMap() {
   );
 }
 
-const sessionResources: SessionResource[] = [{ title: "How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less", event: "PASS Summit · Virtual", links: [{ label: "Watch official recording", url: "https://passdatacommunitysummit.com/video-library/how-to-master-datetime-functions-like-a-boss-in-59-5-minutes-or-less/" }] }];
+const sessionResources: SessionResource[] = [{ title: "How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less", event: "PASS Summit · Virtual · Recording published Dec 11, 2024", links: [{ label: "Watch official recording", url: "https://passdatacommunitysummit.com/video-library/how-to-master-datetime-functions-like-a-boss-in-59-5-minutes-or-less/" }] }];
 
 export default function SpeakingPage() {
   return (
@@ -410,7 +416,7 @@ export default function SpeakingPage() {
               <div className="hub-year-track" aria-hidden="true"><div className="hub-year-fill" style={{width: `${entry.sessions / maximumYearSessions * 100}%`}} /></div>
               <div className="hub-year-value"><strong>{entry.sessions}</strong><span> sessions · {entry.events} events</span></div>
             </div>)}
-            <p className="hub-year-note">Plus a recorded virtual PASS Summit session, listed separately.</p>
+            <p className="hub-year-note">Plus a virtual PASS Summit session, with its recording published in December 2024.</p>
           </div>
         </div>
         <SpeakingMap />
