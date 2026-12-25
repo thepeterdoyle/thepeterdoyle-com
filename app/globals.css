@@ -955,10 +955,20 @@ footer {
 .hub-geo-leader { stroke:var(--signal); stroke-width:2; }
 .hub-map-link:hover .hub-geo-badge, .hub-map-link:focus-visible .hub-geo-badge { fill:var(--paper); stroke:var(--signal); stroke-width:3; }
 .hub-map-city-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:24px; }
-.hub-map-city-links a { background:#1a1a18; border:1px solid #5f5d57; padding:12px; display:flex; flex-direction:column; gap:5px; font-size:13px; line-height:1.4; }
-.hub-map-city-links a strong { color:var(--signal); }
-.hub-map-city-links a:hover,.hub-map-city-links a:focus-visible { background:#30302c; }
-@media(max-width:600px) { .hub-map-city-links { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.hub-city-card { background:#1a1a18; border:1px solid #5f5d57; padding:14px; font-size:13px; line-height:1.4; }
+.hub-city-card > strong { color:var(--signal); font-size:14px; display:block; margin-bottom:10px; }
+.hub-city-card ul { list-style:none; padding:0; margin:0; }
+.hub-city-card li + li { margin-top:6px; }
+.hub-city-card a { display:flex; align-items:baseline; gap:10px; justify-content:space-between; padding:4px 0; }
+.hub-city-card a span { color:#c8c3b9; font-size:12px; text-align:right; }
+.hub-city-card a:hover,.hub-city-card a:focus-visible { color:var(--signal); }
+.hub-city-card:target { border-color:var(--signal); }
+.hub-map-heading .hub-map-totals { color:var(--paper); font-size:20px; }
+.hub-map-totals strong { color:var(--signal); }
+.hub-precon-note { border-top:1px solid var(--line); margin-top:14px; padding:24px 0; }
+.hub-precon-note strong { font-size:26px; }
+.hub-precon-note p { max-width:700px; color:var(--muted); line-height:1.6; }
+@media(max-width:600px) { .hub-map-city-links { grid-template-columns:1fr; } }
 .hub-map-legend { display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; color:#c8c3b9; font-size:12px; }
 .hub-map-legend span { display:inline-flex; align-items:center; gap:7px; }
 .hub-map-legend i { display:block; width:13px; height:13px; border:1px solid #88847b; }
