@@ -25,11 +25,14 @@ type SpeakingEvent = {
 };
 
 type PastEngagement = {
-  title: string;
+  id: string;
   event: string;
-  date: string;
-  location: string;
-  url?: string;
+  city: string;
+  state: string;
+  date: string | null;
+  titles: string[];
+  url: string;
+  virtual: boolean;
 };
 
 type SessionResource = {
@@ -40,8 +43,202 @@ type SessionResource = {
 
 // Add only confirmed appearances and approved, available resources.
 const upcomingEvents: SpeakingEvent[] = [];
-const pastEngagements: PastEngagement[] = [];
-const sessionResources: SessionResource[] = [];
+const pastEngagements: PastEngagement[] = [
+  {
+    "id": "841",
+    "event": "SQLSaturday #841",
+    "city": "Dallas",
+    "state": "TX",
+    "date": "2019-06-01",
+    "titles": [
+      "Become a T-SQL Pivoting Ninja in 60 Minutes Or Less"
+    ],
+    "url": "https://sqlsaturday.com/2019-06-01-SQLSat-0841/",
+    "virtual": false
+  },
+  {
+    "id": "881",
+    "event": "SQLSaturday #881",
+    "city": "Chattanooga",
+    "state": "TN",
+    "date": "2019-06-22",
+    "titles": [
+      "How to Become a SQLSaturday Presenter, Step-by-Step",
+      "Become a T-SQL Pivoting Ninja in 60 Minutes Or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0881.html",
+    "virtual": false
+  },
+  {
+    "id": "890",
+    "event": "SQLSaturday #890",
+    "city": "Austin",
+    "state": "TX",
+    "date": "2019-07-13",
+    "titles": [
+      "7.5 Steps to Social Media Marketing Domination"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0890.html",
+    "virtual": false
+  },
+  {
+    "id": "899",
+    "event": "SQLSaturday #899",
+    "city": "Birmingham",
+    "state": "AL",
+    "date": "2019-07-27",
+    "titles": [
+      "Become a T-SQL Pivoting Ninja in 60 Minutes Or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0899.html",
+    "virtual": false
+  },
+  {
+    "id": "883",
+    "event": "SQLSaturday #883",
+    "city": "Louisville",
+    "state": "KY",
+    "date": "2019-08-03",
+    "titles": [
+      "Become a T-SQL Pivoting Ninja in 60 Minutes Or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0883.html",
+    "virtual": false
+  },
+  {
+    "id": "867",
+    "event": "SQLSaturday #867",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "date": "2019-08-17",
+    "titles": [
+      "How to Become a SQLSaturday Presenter, Step-by-Step",
+      "Become a T-SQL Pivoting Ninja in 59.9 Minutes Or Less",
+      "7.5 Steps to Social Media Marketing Domination for Employees, Entrepreneurs and Aspiring Influencers"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0867.html",
+    "virtual": false
+  },
+  {
+    "id": "877",
+    "event": "SQLSaturday #877",
+    "city": "Boston",
+    "state": "MA",
+    "date": "2019-09-14",
+    "titles": [
+      "Become a T-SQL Pivoting Ninja in 59.5 Minutes Or Less"
+    ],
+    "url": "https://sqlsaturday.com/2019-09-14-SQLSat-0877/",
+    "virtual": false
+  },
+  {
+    "id": "870",
+    "event": "SQLSaturday #870",
+    "city": "Memphis",
+    "state": "TN",
+    "date": "2019-10-05",
+    "titles": [
+      "Become a T-SQL Pivoting Ninja in 59.5 Minutes Or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0870.html",
+    "virtual": false
+  },
+  {
+    "id": "918",
+    "event": "SQLSaturday #918",
+    "city": "Charlotte",
+    "state": "NC",
+    "date": "2019-12-07",
+    "titles": [
+      "Become a T-SQL Pivoting Ninja in 60 Minutes Or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0918.html",
+    "virtual": false
+  },
+  {
+    "id": "933",
+    "event": "SQLSaturday #933",
+    "city": "Nashville",
+    "state": "TN",
+    "date": "2020-01-18",
+    "titles": [
+      "Learn How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0933.html",
+    "virtual": false
+  },
+  {
+    "id": "943",
+    "event": "SQLSaturday #943",
+    "city": "St. Louis",
+    "state": "MO",
+    "date": "2020-02-08",
+    "titles": [
+      "Learn How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less",
+      "Become a T-SQL Pivoting Ninja in 59.9 Minutes Or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0943.html",
+    "virtual": false
+  },
+  {
+    "id": "951",
+    "event": "SQLSaturday #951",
+    "city": "Tampa",
+    "state": "FL",
+    "date": "2020-02-29",
+    "titles": [
+      "Become a T-SQL Pivoting Ninja in 59.9 Minutes Or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0951.html",
+    "virtual": false
+  },
+  {
+    "id": "960",
+    "event": "SQLSaturday #960",
+    "city": "Chattanooga",
+    "state": "TN",
+    "date": "2020-06-27",
+    "titles": [
+      "Learn How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less"
+    ],
+    "url": "https://sqlsathistory.com/SQLSat0960.html",
+    "virtual": true
+  },
+  {
+    "id": "pass-summit",
+    "event": "PASS Summit",
+    "city": "Online",
+    "state": "",
+    "date": null,
+    "titles": [
+      "How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less"
+    ],
+    "url": "https://passdatacommunitysummit.com/video-library/how-to-master-datetime-functions-like-a-boss-in-59-5-minutes-or-less/",
+    "virtual": true
+  }
+];
+
+// Schematic equal-area state tiles; not a geographic boundary map.
+const stateTiles: [string, number, number][] = [["AK",1,1],["ME",12,1],["WA",1,2],["ID",2,2],["MT",3,2],["ND",4,2],["MN",5,2],["WI",6,2],["MI",8,2],["VT",10,2],["NH",11,2],["OR",1,3],["NV",2,3],["WY",3,3],["SD",4,3],["IA",5,3],["IL",6,3],["IN",7,3],["OH",8,3],["PA",9,3],["NY",10,3],["MA",11,3],["CA",1,4],["UT",2,4],["CO",3,4],["NE",4,4],["MO",5,4],["KY",7,4],["WV",8,4],["VA",9,4],["NJ",10,4],["CT",11,4],["RI",12,4],["AZ",2,5],["NM",3,5],["KS",4,5],["AR",5,5],["TN",6,5],["NC",8,5],["SC",9,5],["MD",10,5],["DE",11,5],["HI",1,6],["OK",4,6],["LA",5,6],["MS",6,6],["AL",7,6],["GA",8,6],["TX",4,7],["FL",9,7]];
+const physicalEvents = pastEngagements.filter((item) => !item.virtual);
+const archivedTalks = pastEngagements.reduce((sum, item) => sum + item.titles.length, 0);
+const cities = new Set(physicalEvents.map((item) => item.city + "," + item.state));
+const states = new Set(physicalEvents.map((item) => item.state));
+const virtualEvents = pastEngagements.filter((item) => item.virtual);
+
+function displayDate(value: string | null) {
+  if (!value) return "Date not listed";
+  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(value + "T00:00:00Z"));
+}
+
+function EngagementCard({ event }: { event: PastEngagement }) {
+  return <li id={`event-${event.id}`} className="hub-engagement"><div className="hub-event-meta"><span className="hub-location">{event.virtual ? (event.city === "Online" ? "Virtual" : event.city + " · Virtual") : event.city + ", " + event.state}</span><span>{event.event} · {displayDate(event.date)}</span></div><div><ul className="hub-talk-list">{event.titles.map((title) => <li key={title}>{title}</li>)}</ul><a className="text-link" href={event.url}>{event.id === "pass-summit" ? "Watch the Summit recording" : "Archived event schedule"} →</a></div></li>;
+}
+
+function SpeakingMap() {
+  return <div className="hub-map-panel"><div className="hub-map-heading"><p className="section-kicker">WHERE I&apos;VE SPOKEN</p><h3>Across the U.S.</h3><p>State tiles highlight documented in-person cities. Select a highlighted state to jump to its first event.</p></div><div className="hub-state-map" aria-label="Schematic map of the United States showing in-person event locations">{stateTiles.map(([state, col, row]) => { const visits = physicalEvents.filter((event) => event.state === state); const count = new Set(visits.map((event) => event.city)).size; const style = { gridColumn: col, gridRow: row }; return count ? <a key={state} className="hub-state active" style={style} href={`#event-${visits[0].id}`} aria-label={`${state}: ${count} ${count === 1 ? "city" : "cities"} — ${visits.map((event) => event.city).join(", ")}`}><span>{state}</span><strong>{count}</strong></a> : <span className="hub-state" key={state} style={style} aria-hidden="true">{state}</span>; })}</div><div className="hub-map-legend"><span><i className="hub-legend-visit" /> In-person city count</span><span><i className="hub-legend-other" /> No listed in-person event</span><span>State tile map · not to scale</span></div></div>;
+}
+const sessionResources: SessionResource[] = [{ title: "How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less", event: "PASS Summit · Virtual", links: [{ label: "Watch official recording", url: "https://passdatacommunitysummit.com/video-library/how-to-master-datetime-functions-like-a-boss-in-59-5-minutes-or-less/" }] }];
 
 export default function SpeakingPage() {
   return (
@@ -70,7 +267,7 @@ export default function SpeakingPage() {
         </div>
         <figure className="photo-frame">
           <img className="speaking-photo" src={SPEAKING_URL} alt="Peter Doyle presenting SQL to an audience" decoding="async" />
-          <figcaption><span>19 PRESENTATIONS · 10 STATES</span><small>SQL conferences and data community events.</small></figcaption>
+          <figcaption><span>18 DOCUMENTED TALKS · 12 CITIES</span><small>SQL conferences and data community events.</small></figcaption>
         </figure>
       </section>
 
@@ -101,19 +298,18 @@ export default function SpeakingPage() {
       <section className="section hub-list-section" id="past-events" aria-labelledby="past-events-heading">
         <p className="section-kicker">SPEAKING HISTORY</p>
         <h2 id="past-events-heading">Past engagements</h2>
-        <p>19 presentations across 10 states, including SQL Saturday and PASS Data Community Summit events.</p>
-        {pastEngagements.length ? (
-          <ul className="hub-list">
-            {pastEngagements.map((event) => (
-              <li key={event.title + event.event + event.date}>
-                <div><strong>{event.title}</strong><p>{event.event} · {event.date} · {event.location}</p></div>
-                {event.url && <a className="text-link" href={event.url}>Event details →</a>}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>Individual event details will be added as the speaking archive is compiled.</p>
-        )}
+        <p>My speaking journey began in Dallas in 2019 and continued across the U.S. and online. Explore the documented history below.</p>
+        <div className="hub-archive-stats">
+          <div><strong>{archivedTalks}</strong><span>Talks in this archive</span></div>
+          <div><strong>{cities.size}</strong><span>In-person cities</span></div>
+          <div><strong>{states.size}</strong><span>States in this archive</span></div>
+          <div><strong>{virtualEvents.length}</strong><span>Virtual events</span></div>
+        </div>
+        <SpeakingMap />
+        <div className="hub-archive-years">
+          {["2019", "2020"].map((year) => <section key={year} aria-label={year + " speaking engagements"}><h3>{year}</h3><ul className="hub-list">{physicalEvents.filter((event) => event.date?.startsWith(year)).map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>)}
+          <section aria-label="Virtual events"><h3>Virtual events</h3><ul className="hub-list">{virtualEvents.map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>
+        </div>
       </section>
 
       <section className="section hub-list-section" id="resources" aria-labelledby="resources-heading">
