@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { stateMapViewBox, statePaths } from "./state-map";
 
 const SPEAKING_URL =
   "https://raw.githubusercontent.com/thepeterdoyle/thepeterdoyle-com/main/peter-doyle-speaking.JPEG";
@@ -218,8 +219,6 @@ const pastEngagements: PastEngagement[] = [
   }
 ];
 
-// Schematic equal-area state tiles; not a geographic boundary map.
-const stateTiles: [string, number, number][] = [["AK",1,1],["ME",12,1],["WA",1,2],["ID",2,2],["MT",3,2],["ND",4,2],["MN",5,2],["WI",6,2],["MI",8,2],["VT",10,2],["NH",11,2],["OR",1,3],["NV",2,3],["WY",3,3],["SD",4,3],["IA",5,3],["IL",6,3],["IN",7,3],["OH",8,3],["PA",9,3],["NY",10,3],["MA",11,3],["CA",1,4],["UT",2,4],["CO",3,4],["NE",4,4],["MO",5,4],["KY",7,4],["WV",8,4],["VA",9,4],["NJ",10,4],["CT",11,4],["RI",12,4],["AZ",2,5],["NM",3,5],["KS",4,5],["AR",5,5],["TN",6,5],["NC",8,5],["SC",9,5],["MD",10,5],["DE",11,5],["HI",1,6],["OK",4,6],["LA",5,6],["MS",6,6],["AL",7,6],["GA",8,6],["TX",4,7],["FL",9,7]];
 const physicalEvents = pastEngagements.filter((item) => !item.virtual);
 const archivedTalks = pastEngagements.reduce((sum, item) => sum + item.titles.length, 0);
 const cities = new Set(physicalEvents.map((item) => item.city + "," + item.state));
@@ -260,8 +259,48 @@ function EngagementCard({ event }: { event: PastEngagement }) {
 }
 
 function SpeakingMap() {
-  return <div className="hub-map-panel"><div className="hub-map-heading"><p className="section-kicker">WHERE I&apos;VE SPOKEN</p><h3>Across the U.S.</h3><p>State tiles highlight documented in-person cities. Select a highlighted state to jump to its first event.</p></div><div className="hub-state-map" aria-label="Schematic map of the United States showing in-person event locations">{stateTiles.map(([state, col, row]) => { const visits = physicalEvents.filter((event) => event.state === state); const count = new Set(visits.map((event) => event.city)).size; const style = { gridColumn: col, gridRow: row }; return count ? <a key={state} className="hub-state active" style={style} href={`#event-${visits[0].id}`} aria-label={`${state}: ${count} ${count === 1 ? "city" : "cities"} — ${visits.map((event) => event.city).join(", ")}`}><span>{state}</span><strong>{count}</strong></a> : <span className="hub-state" key={state} style={style} aria-hidden="true">{state}</span>; })}</div><div className="hub-map-legend"><span><i className="hub-legend-visit" /> In-person city count</span><span><i className="hub-legend-other" /> No listed in-person event</span><span>State tile map · not to scale</span></div></div>;
+  const visited = statePaths.flatMap((state) => {
+    const visits = physicalEvents.filter((event) => event.state === state.code);
+    const cityNames = [...new Set(visits.map((event) => event.city))];
+    if (!visits.length) return [];
+    return [{ ...state, visits, cityNames, count: cityNames.length }];
+  }).sort((a, b) => a.code.localeCompare(b.code));
+
+  return (
+    <div className="hub-map-panel">
+      <div className="hub-map-heading">
+        <p className="section-kicker">WHERE I&apos;VE SPOKEN</p>
+        <h3>Across the U.S.</h3>
+        <p>Each highlighted state shows the number of in-person cities. Select a state to explore the associated engagements.</p>
+      </div>
+      <svg className="hub-geo-map" viewBox={stateMapViewBox} role="group" aria-label="Map of the contiguous United States. Highlighted states show in-person speaking city counts.">
+        {statePaths.map((state) => (
+          <path key={state.code} d={state.d} className={states.has(state.code) ? "hub-geo-state visited" : "hub-geo-state"} aria-hidden="true" />
+        ))}
+        {visited.map((state) => {
+          const x = state.code === "MA" ? state.x + 25 : state.x;
+          const y = state.code === "MA" ? state.y - 14 : state.y;
+          return (
+            <a key={state.code} href={`#event-${state.visits[0].id}`} className="hub-map-link" aria-label={`${state.name}: ${state.count} ${state.count === 1 ? "city" : "cities"} — ${state.cityNames.join(", ")}`}>
+              <path d={state.d} className="hub-geo-hit-area" />
+              {state.code === "MA" && <line x1={state.x} y1={state.y} x2={x} y2={y} className="hub-geo-leader" />}
+              <g transform={`translate(${x} ${y})`}>
+                <rect className="hub-geo-badge" x="-20" y="-20" width="40" height="40" rx="2" />
+                <text className="hub-geo-label" textAnchor="middle" y="-3">{state.code}</text>
+                <text className="hub-geo-count" textAnchor="middle" y="14">{state.count}</text>
+              </g>
+            </a>
+          );
+        })}
+      </svg>
+      <div className="hub-map-legend"><span><i className="hub-legend-visit" /> In-person city count</span><span><i className="hub-legend-other" /> No listed in-person event</span><span>Contiguous U.S. · Virtual events listed separately</span></div>
+      <div className="hub-map-city-links" aria-label="In-person cities by state">
+        {visited.map((state) => <a href={`#event-${state.visits[0].id}`} key={state.code}><strong>{state.code} · {state.count}</strong><span>{state.cityNames.join(", ")}</span></a>)}
+      </div>
+    </div>
+  );
 }
+
 const sessionResources: SessionResource[] = [{ title: "How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less", event: "PASS Summit · Virtual", links: [{ label: "Watch official recording", url: "https://passdatacommunitysummit.com/video-library/how-to-master-datetime-functions-like-a-boss-in-59-5-minutes-or-less/" }] }];
 
 export default function SpeakingPage() {
