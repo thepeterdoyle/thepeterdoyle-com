@@ -221,6 +221,7 @@ const pastEngagements: PastEngagement[] = [
 
 const physicalEvents = pastEngagements.filter((item) => !item.virtual);
 const archivedTalks = pastEngagements.reduce((sum, item) => sum + item.titles.length, 0);
+const inPersonSessions = physicalEvents.reduce((sum, event) => sum + event.titles.length, 0);
 const cities = new Set(physicalEvents.map((item) => item.city + "," + item.state));
 const states = new Set(physicalEvents.map((item) => item.state));
 const virtualEvents = pastEngagements.filter((item) => item.virtual);
@@ -263,7 +264,7 @@ function SpeakingMap() {
     const visits = physicalEvents.filter((event) => event.state === state.code);
     const cityNames = [...new Set(visits.map((event) => event.city))];
     if (!visits.length) return [];
-    return [{ ...state, visits, cityNames, count: cityNames.length }];
+    return [{ ...state, visits, cityNames, count: visits.reduce((sum, event) => sum + event.titles.length, 0) }];
   }).sort((a, b) => a.code.localeCompare(b.code));
 
   return (
@@ -271,9 +272,10 @@ function SpeakingMap() {
       <div className="hub-map-heading">
         <p className="section-kicker">WHERE I&apos;VE SPOKEN</p>
         <h3>Across the U.S.</h3>
-        <p>Each highlighted state shows the number of in-person cities. Select a state to explore the associated engagements.</p>
+        <p className="hub-map-totals"><strong>{inPersonSessions}</strong> mapped sessions · <strong>{cities.size}</strong> cities</p>
+        <p>Each highlighted state shows the number of in-person sessions taught. Explore the cities and individual talks below.</p>
       </div>
-      <svg className="hub-geo-map" viewBox={stateMapViewBox} role="group" aria-label="Map of the contiguous United States. Highlighted states show in-person speaking city counts.">
+      <svg className="hub-geo-map" viewBox={stateMapViewBox} role="group" aria-label="Map of the contiguous United States. Highlighted states show in-person session counts.">
         {statePaths.map((state) => (
           <path key={state.code} d={state.d} className={states.has(state.code) ? "hub-geo-state visited" : "hub-geo-state"} aria-hidden="true" />
         ))}
@@ -281,7 +283,7 @@ function SpeakingMap() {
           const x = state.code === "MA" ? state.x + 25 : state.x;
           const y = state.code === "MA" ? state.y - 14 : state.y;
           return (
-            <a key={state.code} href={`#event-${state.visits[0].id}`} className="hub-map-link" aria-label={`${state.name}: ${state.count} ${state.count === 1 ? "city" : "cities"} — ${state.cityNames.join(", ")}`}>
+            <a key={state.code} href={`#state-${state.code}`} className="hub-map-link" aria-label={`${state.name}: ${state.count} ${state.count === 1 ? "session" : "sessions"} in ${state.cityNames.length} ${state.cityNames.length === 1 ? "city" : "cities"}`}>
               <path d={state.d} className="hub-geo-hit-area" />
               {state.code === "MA" && <line x1={state.x} y1={state.y} x2={x} y2={y} className="hub-geo-leader" />}
               <g transform={`translate(${x} ${y})`}>
@@ -293,9 +295,14 @@ function SpeakingMap() {
           );
         })}
       </svg>
-      <div className="hub-map-legend"><span><i className="hub-legend-visit" /> In-person city count</span><span><i className="hub-legend-other" /> No listed in-person event</span><span>Contiguous U.S. · Virtual events listed separately</span></div>
+      <div className="hub-map-legend"><span><i className="hub-legend-visit" /> In-person session count</span><span><i className="hub-legend-other" /> No listed in-person event</span><span>Contiguous U.S. · Virtual events listed separately</span></div>
       <div className="hub-map-city-links" aria-label="In-person cities by state">
-        {visited.map((state) => <a href={`#event-${state.visits[0].id}`} key={state.code}><strong>{state.code} · {state.count}</strong><span>{state.cityNames.join(", ")}</span></a>)}
+        {visited.map((state) => (
+          <div className="hub-city-card" id={`state-${state.code}`} key={state.code}>
+            <strong>{state.name} · {state.count} {state.count === 1 ? "session" : "sessions"}</strong>
+            <ul>{state.visits.map((event) => <li key={event.id}><a href={`#event-${event.id}`}>{event.city}<span>{event.titles.length} {event.titles.length === 1 ? "session" : "sessions"} →</span></a></li>)}</ul>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -330,7 +337,7 @@ export default function SpeakingPage() {
         </div>
         <figure className="photo-frame">
           <img className="speaking-photo" src={SPEAKING_URL} alt="Peter Doyle presenting SQL to an audience" decoding="async" />
-          <figcaption><span>18 DOCUMENTED TALKS · 12 CITIES</span><small>SQL conferences and data community events.</small></figcaption>
+          <figcaption><span>18 TALKS · 1 PRE-CONFERENCE</span><small>SQL conferences and data community events.</small></figcaption>
         </figure>
       </section>
 
@@ -369,7 +376,7 @@ export default function SpeakingPage() {
         <h2 id="past-events-heading">Past engagements</h2>
         <p>My speaking journey began in Dallas in 2019 and continued across the U.S. and online. Explore the documented history below.</p>
         <div className="hub-archive-stats">
-          <div><strong>{archivedTalks}</strong><span>Talks in this archive</span></div>
+          <div><strong>{archivedTalks}</strong><span>Documented talks</span></div>
           <div><strong>{cities.size}</strong><span>In-person cities</span></div>
           <div><strong>{states.size}</strong><span>States in this archive</span></div>
           <div><strong>{virtualEvents.length}</strong><span>Virtual events</span></div>
@@ -377,6 +384,7 @@ export default function SpeakingPage() {
         <SpeakingMap />
         <div className="hub-archive-years">
           {["2019", "2020"].map((year) => <section key={year} aria-label={year + " speaking engagements"}><h3>{year}</h3><ul className="hub-list">{physicalEvents.filter((event) => event.date?.startsWith(year)).map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>)}
+          <section aria-label="Pre-conference training"><h3>Pre-conference workshop</h3><div className="hub-precon-note"><strong>SQL Fundamentals</strong><p>Introductory SQL training. My archived speaker biography records this additional workshop; the exact event date and location are not listed here, so it is not included in the mapped totals.</p><a className="text-link" href="https://sqlsaturday.com/2019-10-05-SQLSat-0870/">Archived speaker biography →</a></div></section>
           <section aria-label="Virtual events"><h3>Virtual events</h3><ul className="hub-list">{virtualEvents.map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>
         </div>
       </section>
