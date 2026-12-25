@@ -226,6 +226,14 @@ const inPersonSessions = physicalEvents.reduce((sum, event) => sum + event.title
 const cities = new Set(physicalEvents.map((item) => item.city + "," + item.state));
 const states = new Set(physicalEvents.map((item) => item.state));
 const virtualEvents = pastEngagements.filter((item) => item.virtual);
+const archiveYears = [...new Set(physicalEvents.flatMap((event) => event.date ? [event.date.slice(0, 4)] : []))].sort();
+const initialYears = ["2019", "2020"].map((year) => {
+  const events = pastEngagements.filter((item) => item.date?.startsWith(year));
+  return { year, events: events.length, sessions: events.reduce((sum, event) => sum + event.titles.length, 0) };
+});
+const datedSessions = initialYears.reduce((sum, year) => sum + year.sessions, 0);
+const maximumYearSessions = Math.max(...initialYears.map((year) => year.sessions), 1);
+
 
 function displayDate(value: string | null) {
   if (!value) return "Date not listed";
@@ -383,9 +391,24 @@ export default function SpeakingPage() {
           <div><strong>{states.size}</strong><span>States in this archive</span></div>
           <div><strong>{virtualEvents.length}</strong><span>Virtual events</span></div>
         </div>
+        <div className="hub-year-panel" aria-label="Speaking sessions by year">
+          <div className="hub-year-intro">
+            <p className="section-kicker">A YEAR OF SHARING KNOWLEDGE</p>
+            <h3>{datedSessions} sessions in just 13 months.</h3>
+            <p>June 2019 – June 2020, from my first presentation in Dallas to a virtual session in Chattanooga.</p>
+          </div>
+          <div className="hub-year-bars">
+            {initialYears.map((entry) => <div className="hub-year-row" key={entry.year}>
+              <span className="hub-year-label">{entry.year}</span>
+              <div className="hub-year-track" aria-hidden="true"><div className="hub-year-fill" style={{width: `${entry.sessions / maximumYearSessions * 100}%`}} /></div>
+              <div className="hub-year-value"><strong>{entry.sessions}</strong><span> sessions · {entry.events} events</span></div>
+            </div>)}
+            <p className="hub-year-note">Plus a recorded virtual PASS Summit session, listed separately.</p>
+          </div>
+        </div>
         <SpeakingMap />
         <div className="hub-archive-years">
-          {["2019", "2020"].map((year) => <section key={year} aria-label={year + " speaking engagements"}><h3>{year}</h3><ul className="hub-list">{physicalEvents.filter((event) => event.date?.startsWith(year)).map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>)}
+          {archiveYears.map((year) => <section key={year} aria-label={year + " speaking engagements"}><h3>{year}</h3><p className="hub-year-caption">{physicalEvents.filter((event) => event.date?.startsWith(year)).reduce((sum, event) => sum + event.titles.length, 0)} in-person sessions</p><ul className="hub-list">{physicalEvents.filter((event) => event.date?.startsWith(year)).map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>)}
           
           <section aria-label="Virtual events"><h3>Virtual events</h3><ul className="hub-list">{virtualEvents.map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>
         </div>
