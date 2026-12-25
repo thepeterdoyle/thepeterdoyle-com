@@ -24,6 +24,14 @@ type SpeakingEvent = {
   url: string;
 };
 
+type PastEngagement = {
+  title: string;
+  event: string;
+  date: string;
+  location: string;
+  url?: string;
+};
+
 type SessionResource = {
   title: string;
   event: string;
@@ -32,6 +40,7 @@ type SessionResource = {
 
 // Add only confirmed appearances and approved, available resources.
 const upcomingEvents: SpeakingEvent[] = [];
+const pastEngagements: PastEngagement[] = [];
 const sessionResources: SessionResource[] = [];
 
 export default function SpeakingPage() {
@@ -55,7 +64,8 @@ export default function SpeakingPage() {
           <p>I teach people to think through data problems, see what their code is doing, and reach conclusions they can defend. The technology changes. The thinking doesn&apos;t.</p>
           <div className="hero-actions">
             <a className="button primary" href="#events">Upcoming events</a>
-            <a className="button secondary" href="#resources">Session resources</a>
+            <a className="button secondary" href="#past-events">Past engagements</a>
+            <a className="text-link" href="#resources">Session resources →</a>
           </div>
         </div>
         <figure className="photo-frame">
@@ -68,9 +78,9 @@ export default function SpeakingPage() {
         <p className="section-kicker">HOW I TEACH</p>
         <h2 id="teaching-heading">Start with a question. Make the reasoning visible.</h2>
         <div className="hub-topic-grid">
-          <article><h3>Visual SQL</h3><p>See how each operation changes the data, then use that mental model to solve unfamiliar problems.</p></article>
-          <article><h3>Data investigation</h3><p>Work from a real question through evidence, comparisons and validation, rather than memorizing syntax.</p></article>
-          <article><h3>Decision systems &amp; AI</h3><p>Explore how data, technology and human judgment can support decisions worth making.</p></article>
+          <article><h3>Visual SQL</h3><p>Follow the color-linked code and the rows it transforms. Predict what happens next, then see the result.</p></article>
+          <article><h3>Data investigation</h3><p>Start with a real question and build skills step by step until you can solve a practical challenge and verify the result.</p></article>
+          <article><h3>Decision systems &amp; AI</h3><p>Separate what the data tells us from what we assume. Apply the reasoning across tools and platforms.</p></article>
         </div>
       </section>
 
@@ -88,10 +98,28 @@ export default function SpeakingPage() {
         )}
       </section>
 
+      <section className="section hub-list-section" id="past-events" aria-labelledby="past-events-heading">
+        <p className="section-kicker">SPEAKING HISTORY</p>
+        <h2 id="past-events-heading">Past engagements</h2>
+        <p>19 presentations across 10 states, including SQL Saturday and PASS Data Community Summit events.</p>
+        {pastEngagements.length ? (
+          <ul className="hub-list">
+            {pastEngagements.map((event) => (
+              <li key={event.title + event.event + event.date}>
+                <div><strong>{event.title}</strong><p>{event.event} · {event.date} · {event.location}</p></div>
+                {event.url && <a className="text-link" href={event.url}>Event details →</a>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Individual event details will be added as the speaking archive is compiled.</p>
+        )}
+      </section>
+
       <section className="section hub-list-section" id="resources" aria-labelledby="resources-heading">
         <p className="section-kicker">FROM THE CLASSROOM</p>
-        <h2 id="resources-heading">Past sessions &amp; resources</h2>
-        <p>I've presented at SQL Saturday and PASS Data Community Summit events. This is where session materials will live as they become available.</p>
+        <h2 id="resources-heading">Session resources</h2>
+        <p>Keep exploring after a session. Find the available lesson materials here.</p>
         {sessionResources.length ? (
           <ul className="hub-list">
             {sessionResources.map((session) => (
