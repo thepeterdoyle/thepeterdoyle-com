@@ -85,7 +85,7 @@ export default function Home() {
         <nav aria-label="Primary navigation">
           <a href="#approach">Approach</a>
           <a href="#work">Work</a>
-          <a href="#speaking">Speaking</a>
+          <a className="speaking-nav-link" href="/speaking">Speaking</a>
           <a
             className="nav-cta"
             href="https://www.linkedin.com/in/thepeterdoyle"
@@ -280,11 +280,9 @@ export default function Home() {
           </p>
           <a
             className="text-link"
-            href="https://www.linkedin.com/in/thepeterdoyle"
-            target="_blank"
-            rel="noreferrer"
+            href="/speaking"
           >
-            Connect on LinkedIn →
+            Explore speaking & session resources →
           </a>
         </div>
 
