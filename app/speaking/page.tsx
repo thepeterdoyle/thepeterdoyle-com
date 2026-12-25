@@ -139,7 +139,8 @@ const pastEngagements: PastEngagement[] = [
     "state": "TN",
     "date": "2019-10-05",
     "titles": [
-      "Become a T-SQL Pivoting Ninja in 59.5 Minutes Or Less"
+      "Become a T-SQL Pivoting Ninja in 59.5 Minutes Or Less",
+      "SQL Fundamentals (pre-conference workshop)"
     ],
     "url": "https://sqlsathistory.com/SQLSat0870.html",
     "virtual": false
@@ -232,6 +233,7 @@ function displayDate(value: string | null) {
 }
 
 const talkCatalog = [
+  { id: "fundamentals", title: "SQL Fundamentals", category: "SQL · Pre-conference workshop", summary: "An introductory SQL workshop focused on building a solid foundation for learning and applying SQL.", match: "SQL Fundamentals" },
   { id: "pivot", title: "Become a T-SQL Pivoting Ninja", category: "SQL · Data transformation", summary: "Turn rows into columns with PIVOT and reverse the transformation with UNPIVOT. Visual, demo-heavy examples explore aggregate columns, totals, ROLLUP and CUBE.", match: "Become a T-SQL Pivoting Ninja" },
   { id: "datetime", title: "Master DATETIME Functions Like a Boss", category: "SQL · Date and time", summary: "Investigate date and time precision, range filtering, language-dependent dates and time-zone conversions. Work through the details that can make a seemingly simple time question surprisingly complex.", match: "DATETIME Functions Like a Boss" },
   { id: "presenter", title: "How to Become a SQLSaturday Presenter", category: "Professional development", summary: "A practical, interactive guide to developing a talk, preparing to present and getting involved in your local data community.", match: "How to Become a SQLSaturday Presenter" },
@@ -376,7 +378,7 @@ export default function SpeakingPage() {
         <h2 id="past-events-heading">Past engagements</h2>
         <p>My speaking journey began in Dallas in 2019 and continued across the U.S. and online. Explore the documented history below.</p>
         <div className="hub-archive-stats">
-          <div><strong>{archivedTalks}</strong><span>Documented talks</span></div>
+          <div><strong>{archivedTalks}</strong><span>Sessions taught</span></div>
           <div><strong>{cities.size}</strong><span>In-person cities</span></div>
           <div><strong>{states.size}</strong><span>States in this archive</span></div>
           <div><strong>{virtualEvents.length}</strong><span>Virtual events</span></div>
@@ -384,7 +386,7 @@ export default function SpeakingPage() {
         <SpeakingMap />
         <div className="hub-archive-years">
           {["2019", "2020"].map((year) => <section key={year} aria-label={year + " speaking engagements"}><h3>{year}</h3><ul className="hub-list">{physicalEvents.filter((event) => event.date?.startsWith(year)).map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>)}
-          <section aria-label="Pre-conference training"><h3>Pre-conference workshop</h3><div className="hub-precon-note"><strong>SQL Fundamentals</strong><p>Introductory SQL training. My archived speaker biography records this additional workshop; the exact event date and location are not listed here, so it is not included in the mapped totals.</p><a className="text-link" href="https://sqlsaturday.com/2019-10-05-SQLSat-0870/">Archived speaker biography →</a></div></section>
+          
           <section aria-label="Virtual events"><h3>Virtual events</h3><ul className="hub-list">{virtualEvents.map((event) => <EngagementCard key={event.id} event={event} />)}</ul></section>
         </div>
       </section>
