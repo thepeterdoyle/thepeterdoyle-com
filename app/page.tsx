@@ -1,5 +1,5 @@
 const HEADSHOT_URL =
-  "https://raw.githubusercontent.com/thepeterdoyle/thepeterdoyle-com/main/peter-doyle-headshot.jpg";
+  "/peter-doyle-hero-bw.webp";
 
 const SPEAKING_URL =
   "https://raw.githubusercontent.com/thepeterdoyle/thepeterdoyle-com/main/peter-doyle-speaking.JPEG";
