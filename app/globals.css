@@ -901,3 +901,33 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Speaking hub — shares the site's existing visual language. */
+.hub-intro h1 {
+  margin: 0;
+  max-width: 800px;
+  font-size: clamp(54px, 7vw, 98px);
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+.hub-intro .hero-actions { flex-wrap: wrap; }
+.hub-intro .photo-frame { margin: 0; }
+.hub-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; margin-top: 56px; border-top: 1px solid var(--line); }
+.hub-topic-grid article { padding-top: 24px; }
+.hub-topic-grid h3 { margin: 0 0 12px; font-size: 26px; letter-spacing: -.03em; }
+.hub-topic-grid p, .hub-list-section > p, .hub-list p { color: var(--muted); font-size: 16px; line-height: 1.6; }
+.hub-list-section > p { max-width: 700px; margin-top: 24px; }
+.hub-list { list-style: none; padding: 0; margin: 42px 0 0; border-top: 1px solid var(--ink); }
+.hub-list li { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.hub-list li p { margin: 6px 0 0; }
+.hub-list .text-link { margin-top: 0; }
+.hub-resource-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.speaking-hub [id] { scroll-margin-top: 100px; }
+.speaking-nav-link[aria-current="page"] { font-weight: 800; text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 900px) {
+  nav a.speaking-nav-link { display: inline; }
+  .site-header nav { gap: 14px; }
+  .hub-topic-grid { grid-template-columns: 1fr; gap: 12px; }
+  .hub-list li { align-items: flex-start; flex-direction: column; }
+}
