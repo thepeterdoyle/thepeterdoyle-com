@@ -231,8 +231,32 @@ function displayDate(value: string | null) {
   return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(value + "T00:00:00Z"));
 }
 
+const talkCatalog = [
+  { id: "pivot", title: "Become a T-SQL Pivoting Ninja", category: "SQL · Data transformation", summary: "Turn rows into columns with PIVOT and reverse the transformation with UNPIVOT. Visual, demo-heavy examples explore aggregate columns, totals, ROLLUP and CUBE.", match: "Become a T-SQL Pivoting Ninja" },
+  { id: "datetime", title: "Master DATETIME Functions Like a Boss", category: "SQL · Date and time", summary: "Investigate date and time precision, range filtering, language-dependent dates and time-zone conversions. Work through the details that can make a seemingly simple time question surprisingly complex.", match: "DATETIME Functions Like a Boss" },
+  { id: "presenter", title: "How to Become a SQLSaturday Presenter", category: "Professional development", summary: "A practical, interactive guide to developing a talk, preparing to present and getting involved in your local data community.", match: "How to Become a SQLSaturday Presenter" },
+  { id: "social", title: "7.5 Steps to Social Media Marketing Domination", category: "Community & communication", summary: "Explore a practical method for creating meaningful content, engaging a community and building a repeatable social media strategy.", match: "7.5 Steps to Social Media Marketing Domination" },
+];
+
+function findTalk(title: string) {
+  return talkCatalog.find((talk) => title.includes(talk.match));
+}
+
+function TalkCatalog() {
+  return <div className="hub-catalog">{talkCatalog.map((talk) => {
+    const appearances = pastEngagements.filter((event) => event.titles.some((title) => title.includes(talk.match)));
+    return <article id={`talk-${talk.id}`} className="hub-talk-card" key={talk.id}>
+      <p className="section-kicker">{talk.category}</p>
+      <h3>{talk.title}</h3><p>{talk.summary}</p>
+      <details><summary>{appearances.length} {appearances.length === 1 ? "appearance" : "appearances"} in the archive</summary>
+        <ul>{appearances.map((event) => <li key={event.id}><a href={`#event-${event.id}`}>{event.id === "pass-summit" ? "PASS Summit" : event.city}{event.virtual ? " · Virtual" : ", " + event.state} · {displayDate(event.date)}</a></li>)}</ul>
+      </details>
+    </article>;
+  })}</div>;
+}
+
 function EngagementCard({ event }: { event: PastEngagement }) {
-  return <li id={`event-${event.id}`} className="hub-engagement"><div className="hub-event-meta"><span className="hub-location">{event.virtual ? (event.city === "Online" ? "Virtual" : event.city + " · Virtual") : event.city + ", " + event.state}</span><span>{event.event} · {displayDate(event.date)}</span></div><div><ul className="hub-talk-list">{event.titles.map((title) => <li key={title}>{title}</li>)}</ul><a className="text-link" href={event.url}>{event.id === "pass-summit" ? "Watch the Summit recording" : "Archived event schedule"} →</a></div></li>;
+  return <li id={`event-${event.id}`} className="hub-engagement"><div className="hub-event-meta"><span className="hub-location">{event.virtual ? (event.city === "Online" ? "Virtual" : event.city + " · Virtual") : event.city + ", " + event.state}</span><span>{event.event} · {displayDate(event.date)}</span></div><div><ul className="hub-talk-list">{event.titles.map((title) => <li key={title}>{findTalk(title) ? <a href={`#talk-${findTalk(title)?.id}`}>{title}</a> : title}</li>)}</ul><a className="text-link" href={event.url}>{event.id === "pass-summit" ? "Watch the Summit recording" : "Archived event schedule"} →</a></div></li>;
 }
 
 function SpeakingMap() {
@@ -281,6 +305,12 @@ export default function SpeakingPage() {
         </div>
       </section>
 
+      <section className="section hub-list-section" id="talks" aria-labelledby="talks-heading">
+        <p className="section-kicker">SELECTED TALKS</p>
+        <h2 id="talks-heading">Practical lessons. Real questions.</h2>
+        <p>Explore what each talk covers and where it has been presented. The same lesson can be adapted to different audiences and data platforms.</p>
+        <TalkCatalog />
+      </section>
       <section className="section hub-list-section" id="events" aria-labelledby="events-heading">
         <p className="section-kicker">ON THE CALENDAR</p>
         <h2 id="events-heading">Upcoming events</h2>
