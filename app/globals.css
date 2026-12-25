@@ -577,16 +577,14 @@ footer {
   height: 100%;
   object-fit: cover;
   object-position: center 38%;
-  filter: grayscale(100%) contrast(1.04) brightness(0.72);
-  transform: scale(1.015);
+  filter: none;
 }
 
 .hero-image-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(17,17,15,.08) 0%, rgba(17,17,15,.12) 32%, rgba(17,17,15,.78) 100%),
-    linear-gradient(90deg, rgba(17,17,15,.78) 0%, rgba(17,17,15,.28) 46%, rgba(17,17,15,.12) 100%);
+    linear-gradient(180deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,0) 43%, rgba(0,0,0,.32) 65%, rgba(0,0,0,.86) 100%);
 }
 
 .hero-visual > *:not(.hero-portrait):not(.hero-image-shade) {
