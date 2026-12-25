@@ -133,8 +133,6 @@ export default function Home() {
             decoding="async"
           />
           <div className="hero-image-shade" aria-hidden="true" />
-          <div className="signal-line" aria-hidden="true" />
-          <div className="visual-index">PD / 01</div>
 
           <div className="hero-identity">
             <strong>PETER DOYLE</strong>
