@@ -931,3 +931,40 @@ footer {
   .hub-topic-grid { grid-template-columns: 1fr; gap: 12px; }
   .hub-list li { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Documented speaking history — state tile map and source-linked timeline. */
+.hub-archive-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:40px 0; border:1px solid var(--line); }
+.hub-archive-stats > div { padding:22px; border-right:1px solid var(--line); }
+.hub-archive-stats > div:last-child { border-right:0; }
+.hub-archive-stats strong,.hub-archive-stats span { display:block; }
+.hub-archive-stats strong { font-size:clamp(32px,5vw,58px); font-weight:800; letter-spacing:-.05em; }
+.hub-archive-stats span { margin-top:8px; font-size:13px; color:var(--muted); }
+.hub-map-panel { background:var(--ink); color:var(--paper); padding:clamp(18px,4vw,44px); }
+.hub-map-heading h3 { margin:0; font-size:clamp(32px,4vw,52px); letter-spacing:-.04em; }
+.hub-map-heading p:not(.section-kicker) { color:#c8c3b9; font-size:15px; line-height:1.5; }
+.hub-state-map { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); grid-template-rows:repeat(7,auto); gap:clamp(2px,.6vw,8px); max-width:850px; margin:32px auto; }
+.hub-state { aspect-ratio:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font-size:clamp(8px,1.35vw,15px); line-height:1.1; border:1px solid #5f5d57; color:#aeaaa0; background:#262624; }
+.hub-state.active { background:var(--signal); color:var(--ink); border-color:var(--signal); font-weight:700; }
+.hub-state.active strong { font-size:clamp(11px,2vw,23px); }
+.hub-state.active:hover,.hub-state.active:focus-visible { outline:2px solid var(--paper); outline-offset:2px; }
+.hub-map-legend { display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; color:#c8c3b9; font-size:12px; }
+.hub-map-legend span { display:inline-flex; align-items:center; gap:7px; }
+.hub-map-legend i { display:block; width:13px; height:13px; border:1px solid #88847b; }
+.hub-legend-visit { background:var(--signal); }
+.hub-legend-other { background:#262624; }
+.hub-archive-years > section { margin-top:55px; }
+.hub-archive-years h3 { margin:0; font-size:clamp(30px,4vw,52px); letter-spacing:-.04em; }
+.hub-archive-years .hub-list { margin-top:14px; }
+.hub-list .hub-engagement { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:24px; align-items:start; }
+.hub-event-meta span { display:block; margin:0 0 6px; font-size:14px; color:var(--muted); }
+.hub-event-meta .hub-location { font-size:20px; font-weight:800; color:var(--ink); }
+.hub-list .hub-talk-list { padding:0 0 0 18px; list-style:disc; margin:0 0 12px; }
+.hub-list .hub-talk-list li { display:list-item; padding:0; margin:0 0 6px; border:0; font-weight:700; line-height:1.4; }
+@media(max-width:600px) {
+  .hub-archive-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hub-archive-stats > div { padding:15px; border-bottom:1px solid var(--line); }
+  .hub-archive-stats > div:nth-child(2) { border-right:0; }
+  .hub-archive-stats > div:nth-last-child(-n+2) { border-bottom:0; }
+  .hub-list .hub-engagement { grid-template-columns:1fr; gap:12px; }
+}
