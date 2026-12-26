@@ -46,28 +46,55 @@ const operatingModel = [
 
 const work = [
   {
-    company: "Fiserv",
-    title: "Turned a backlog into a decision system",
-    metric: "$250K+ estimated annual impact",
-    problem: "A complex assignment workflow required decisions about who could take which work and when.",
-    action: "Interviewed stakeholders, reconstructed the process, and built SQL-driven routing around certifications, schedules, time zones, completion status, and reassignment rules.",
-    result: "A redesigned assignment workflow with an estimated annual business impact of more than $250,000.",
+    number: "01",
+    industry: "HEALTHCARE",
+    title: "Make the evidence trustworthy.",
+    cases: [
+      {
+        company: "Kaiser Permanente · Elevance Health",
+        value: null,
+        label: "Reliable evidence for operational decisions",
+        body: "Healthcare data is often fragmented across complex systems. I investigated reporting inconsistencies, reconstructed operational workflows, reconciled data across sources, and documented the logic behind the numbers. The goal was not simply to produce an answer, but to understand whether we could trust it.",
+      },
+    ],
   },
   {
-    company: "The Home Depot",
-    title: "Reduced processing while improving performance",
-    metric: "75% reduction in processing volume",
-    problem: "Legacy SQL and indexing logic created unnecessary processing in supply-chain analytics.",
-    action: "Refactored SQL and indexing while supporting network strategy, returns analysis, logistics, store expansion, and delivery optimization.",
-    result: "Reduced processing volume by 75%.",
+    number: "02",
+    industry: "RETAIL & ENTERPRISE ANALYTICS",
+    title: "Make complex systems work better.",
+    cases: [
+      {
+        company: "The Home Depot · Supply chain",
+        value: "4 hrs → 7 min",
+        label: "Approximate forecasting runtime",
+        body: "I reconstructed decades-old forecasting code, documented its dependencies, and redesigned it using modern SQL techniques. A process previously limited to Monday could run any day of the week.",
+      },
+      {
+        company: "Separate reporting project",
+        value: "4–5 hrs → 6 sec",
+        label: "Approximate monthly query runtime",
+        body: "I investigated a recurring, time-consuming reporting query and used indexing and SQL optimization to dramatically reduce its runtime.",
+      },
+    ],
   },
   {
-    company: "Kaiser Permanente",
-    title: "Made operational bottlenecks visible",
-    metric: "Billion-row healthcare & financial datasets",
-    problem: "Outcome measures alone did not show where operational processes were slowing down.",
-    action: "Mapped workflows and service-level agreements against healthcare and financial data, including hiring cycles across clinical roles.",
-    result: "Exposed differences in hiring-cycle timing and bottlenecks that leaders could investigate and act on.",
+    number: "03",
+    industry: "FINANCIAL SERVICES & RETAIL",
+    title: "Turn problems into business value.",
+    cases: [
+      {
+        company: "Fiserv · Operations",
+        value: "$250K+",
+        label: "Estimated annual business impact",
+        body: "I redesigned a complex work-assignment process around employee certifications, schedules, time zones and capacity. The team worked through its backlog in approximately six weeks.",
+      },
+      {
+        company: "The Home Depot · Digital advertising",
+        value: "~30 min",
+        label: "Time to identify and address interruptions",
+        body: "I developed analytics and visualizations to help teams pinpoint advertising interruptions and address issues in about 30 minutes rather than several hours.",
+      },
+    ],
   },
 ];
 
@@ -160,34 +187,48 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="section work" id="work">
+      <section className="section work" id="work" aria-labelledby="work-heading">
         <div className="section-heading split">
           <div>
             <p className="section-kicker">SELECTED WORK</p>
-            <h2>Business problems first. Technology second.</h2>
+            <h2 id="work-heading">Complex problems. Practical results.</h2>
           </div>
           <p>
-            SQL, BI, data engineering, visualization, and AI are tools. Their
-            value is measured by what improves because they were used.
+            My work begins where the answers aren&apos;t obvious. Across healthcare,
+            retail and financial services, I&apos;ve investigated complex data,
+            uncovered the causes of operational problems, and built solutions
+            that help organizations make better decisions.
           </p>
         </div>
 
-        <div className="work-list">
-          {work.map((item, index) => (
-            <article className="work-card" key={item.company}>
-              <div className="work-index">0{index + 1}</div>
-              <div className="work-company">{item.company}</div>
-              <div className="work-content">
+        <div className="portfolio-list">
+          {work.map((item) => (
+            <article className="portfolio-card" key={item.number}>
+              <div className="portfolio-card-heading">
+                <span className="portfolio-number" aria-hidden="true">{item.number}</span>
+                <p className="portfolio-industry">{item.industry}</p>
                 <h3>{item.title}</h3>
-                <dl className="case-details">
-                  <div><dt>Problem</dt><dd>{item.problem}</dd></div>
-                  <div><dt>My approach</dt><dd>{item.action}</dd></div>
-                  <div><dt>Result</dt><dd>{item.result}</dd></div>
-                </dl>
               </div>
-              <div className="work-metric">{item.metric}</div>
+              <div className={`portfolio-cases${item.cases.length === 1 ? " portfolio-cases-single" : ""}`}>
+                {item.cases.map((example) => (
+                  <div className="portfolio-case" key={example.company}>
+                    <h4>{example.company}</h4>
+                    <div className="portfolio-result">
+                      {example.value && <strong>{example.value}</strong>}
+                      <span>{example.label}</span>
+                    </div>
+                    <p>{example.body}</p>
+                  </div>
+                ))}
+              </div>
             </article>
           ))}
+        </div>
+        <div className="portfolio-footer">
+          <span>THE TECHNOLOGY CHANGES. THE THINKING DOESN&apos;T.</span>
+          <a href="https://www.linkedin.com/in/thepeterdoyle" target="_blank" rel="noreferrer">
+            Full career history on LinkedIn →
+          </a>
         </div>
       </section>
 
@@ -204,11 +245,11 @@ export default function Home() {
             analytics, and machine learning inform operational decisions.
           </p>
           <p>
-            Before my career in data, I built a photography business. That
-            entrepreneurial experience taught me to listen, ask better questions,
-            and turn an idea into something useful. I bring the same approach to
-            data and AI today: understand the problem, test the evidence, and
-            build a solution that can be measured and trusted.
+            Before I worked in analytics, I built a professional wedding
+            photography business from the ground up. It taught me to understand
+            customers, differentiate a product, build trusted relationships,
+            and make decisions with real financial consequences. Those lessons
+            still shape how I approach business problems today.
           </p>
         </div>
       </section>
