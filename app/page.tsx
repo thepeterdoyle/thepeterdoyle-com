@@ -364,18 +364,46 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="section future">
-        <p className="section-kicker">WHAT I&apos;M BUILDING · APPLIED R&amp;D</p>
-        <h2>Trust starts at the source.</h2>
-        <p>
-          I&apos;m building Acribex, an AI-assisted document-processing project
-          designed to turn complex documents into structured data that people can
-          verify. The aim is to trace extracted values back to their original
-          source, validate the results, and resolve exceptions before data reaches
-          production.
+      <section className="section future" aria-labelledby="acribex-heading">
+        <p className="section-kicker">WHAT I&apos;M BUILDING · APPLIED RESEARCH &amp; DEVELOPMENT</p>
+        <h2 id="acribex-heading">Trust starts at the source.</h2>
+        <p className="acribex-lede">
+          A number is only as useful as our ability to verify it.
         </p>
         <p>
-          AI should make decisions more defensible, not merely faster.
+          I built ACRIBEX, a human-guided document intelligence system that
+          transforms information from complex PDFs into traceable data. Every
+          captured value retains a connection to the original document, page
+          and precise location.
+        </p>
+        <div className="acribex-milestone">
+          <p className="acribex-milestone-kicker">FIRST FULL-BOOK MAPPING MILESTONE · DECEMBER 2026</p>
+          <h3>Tokyo 2020 Olympic swimming results book</h3>
+          <dl className="acribex-metrics">
+            <div>
+              <dt>Pages reviewed and accounted for</dt>
+              <dd>265</dd>
+            </div>
+            <div>
+              <dt>Data values captured across 193 mapped pages</dt>
+              <dd>45,531</dd>
+            </div>
+            <div>
+              <dt>Of captured values retain source coordinates</dt>
+              <dd>100%</dd>
+            </div>
+          </dl>
+          <p className="acribex-detail">
+            193 pages mapped and verified; 72 pages intentionally skipped,
+            including contents and summary pages.
+          </p>
+        </div>
+        <p>
+          The next phase converts these records into structured, validated
+          tables for analysis.
+        </p>
+        <p className="acribex-closing">
+          Because better decisions begin with evidence you can trust.
         </p>
       </section>
 
