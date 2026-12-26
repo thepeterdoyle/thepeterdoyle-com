@@ -60,8 +60,8 @@ const work = [
       {
         title: "Retail · Reverse logistics",
         value: null,
-        label: "Understand the full lifecycle of a return",
-        body: "I investigated the journey from store return through transportation, warehouse handling, storage, vendor review and final disposition. Examining visibility gaps, product dimensions, facility capacity, dwell time and recovery value revealed opportunities to improve routing and reduce handling costs. I presented the findings and recommendations to leadership.",
+        label: "Make the entire returns journey visible",
+        body: "I interviewed directors and warehouse teams to reconstruct how a return moves from the store through transport, handling, storage, vendor review and final disposition. I identified data held across disconnected teams, gained access, reconciled records, tested the results and reviewed the findings with the people who knew the process. The analysis connected product dimensions, routing, facility capacity, dwell time, processing costs and recovery value. I presented leadership with evidence and recommendations for more efficient operations.",
       },
       {
         title: "Healthcare · Complex workflows",
@@ -78,14 +78,14 @@ const work = [
     cases: [
       {
         title: "Enterprise · Forecasting",
-        value: "4 hrs → 7 min",
-        label: "Approximate forecasting runtime",
+        value: "97%",
+        label: "Approximate runtime reduction · 4 hrs → 7 min",
         body: "I reconstructed decades-old forecasting code, documented its dependencies and redesigned it using modern SQL techniques. A process previously limited to Monday could run any day of the week.",
       },
       {
         title: "Enterprise · Recurring reporting",
-        value: "4–5 hrs → 6 sec",
-        label: "Approximate monthly query runtime",
+        value: "99.97%",
+        label: "Approximate runtime reduction · 5 hrs → 6 sec",
         body: "I investigated a recurring, time-consuming reporting query and applied indexing and SQL optimization to dramatically reduce its runtime.",
       },
     ],
@@ -238,26 +238,22 @@ export default function Home() {
                       <span>{example.label}</span>
                     </div>
                     <p>{example.body}</p>
+                    {example.title === "Retail · Reverse logistics" && (
+                      <aside className="portfolio-case-context" aria-label="Reverse logistics industry context">
+                        <p className="portfolio-organizations-label">WHY THE VISIBILITY MATTERS</p>
+                        <strong>~$850B</strong>
+                        <p>
+                          The <a href="https://nrf.com/research/2025-retail-returns-landscape" target="_blank" rel="noreferrer">National Retail Federation</a> estimated this much U.S. merchandise would be returned in 2025. That is returned merchandise value, not losses.
+                          My work addressed the underlying decision problem: when teams can see the costs and recovery value across the full journey, leaders can identify where to improve it.
+                        </p>
+                      </aside>
+                    )}
                   </div>
                 ))}
               </div>
             </article>
           ))}
         </div>
-        <aside className="portfolio-industry-context" aria-label="Industry context">
-          <div>
-            <p className="portfolio-organizations-label">WHY REVERSE LOGISTICS MATTERS · U.S. RETAIL INDUSTRY</p>
-            <strong>~$850B</strong>
-          </div>
-          <p>
-            Estimated value of merchandise returned in 2025, according to the
-            {" "}<a href="https://nrf.com/research/2025-retail-returns-landscape" target="_blank" rel="noreferrer">National Retail Federation</a>.
-            This is returned merchandise value, not losses or an estimate of any
-            single company&apos;s costs. Better visibility into the process helps
-            leaders identify where value can be recovered and unnecessary costs reduced.
-          </p>
-        </aside>
-
         <div className="portfolio-footer">
           <span>THE TECHNOLOGY CHANGES. THE THINKING DOESN&apos;T.</span>
           <a href="https://www.linkedin.com/in/thepeterdoyle" target="_blank" rel="noreferrer">

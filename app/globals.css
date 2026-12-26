@@ -1390,3 +1390,25 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--ink); outline-o
   .portfolio-organizations ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-industry-context { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Tie industry scale directly to the reverse-logistics case, not career savings. */
+.portfolio-case-context {
+  margin-top: 22px;
+  padding: 16px;
+  border-left: 3px solid var(--signal);
+  background: var(--paper-2);
+}
+.portfolio-case-context .portfolio-organizations-label { margin-bottom: 6px; }
+.portfolio-case-context strong {
+  display: block;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+.portfolio-case-context > p:last-child {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.portfolio-case-context a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
