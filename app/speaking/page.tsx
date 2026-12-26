@@ -336,8 +336,9 @@ export default function SpeakingPage() {
           PETER <span>DOYLE</span>
         </Link>
         <nav aria-label="Primary navigation">
-          <Link href="/#approach">Approach</Link>
           <Link href="/#work">Work</Link>
+          <Link href="/#about">About</Link>
+          <Link href="/#approach">Approach</Link>
           <Link className="speaking-nav-link" href="/speaking" aria-current="page">Speaking</Link>
           <a className="nav-cta" href={LINKEDIN_URL} target="_blank" rel="noreferrer">Contact</a>
         </nav>
@@ -348,9 +349,13 @@ export default function SpeakingPage() {
           <h1>Make complexity useful.</h1>
           <p>I teach people to think through data problems, see what their code is doing, and reach conclusions they can defend. The technology changes. The thinking doesn&apos;t.</p>
           <div className="hero-actions">
-            <a className="button primary" href="#events">Upcoming events</a>
-            <a className="button secondary" href="#past-events">Past engagements</a>
-            <a className="text-link" href="#resources">Session resources →</a>
+            <a className="button primary" href={LINKEDIN_URL} target="_blank" rel="noreferrer">Invite me to speak</a>
+            <a className="button secondary" href="#featured-recording">Watch me teach</a>
+          </div>
+          <div className="hub-jump-links" aria-label="Explore the speaking portfolio">
+            <a href="#events">Upcoming events</a>
+            <a href="#past-events">Past engagements</a>
+            <a href="#resources">Session resources</a>
           </div>
         </div>
         <figure className="photo-frame">
@@ -369,13 +374,25 @@ export default function SpeakingPage() {
         </div>
       </section>
 
+      <section className="section hub-featured" id="featured-recording" aria-labelledby="featured-heading">
+        <div>
+          <p className="section-kicker">WATCH ME TEACH · PASS SUMMIT</p>
+          <h2 id="featured-heading">Complex ideas, made visible.</h2>
+          <p>Explore my approach to teaching with a recorded technical session on date and time functions. Recording published December 11, 2024.</p>
+        </div>
+        <div className="hub-featured-action">
+          <h3>How to Master DATETIME Functions Like a Boss in 59.5 Minutes or Less</h3>
+          <a className="button primary" href={sessionResources[0].links[0].url}>Watch the official recording →</a>
+        </div>
+      </section>
+
       <section className="section hub-list-section" id="talks" aria-labelledby="talks-heading">
         <p className="section-kicker">SELECTED TALKS</p>
         <h2 id="talks-heading">Practical lessons. Real questions.</h2>
         <p>Explore what each talk covers and where it has been presented. The same lesson can be adapted to different audiences and data platforms.</p>
         <TalkCatalog />
       </section>
-      <section className="section hub-list-section" id="events" aria-labelledby="events-heading">
+      <section className="section hub-list-section hub-calendar" id="events" aria-labelledby="events-heading">
         <p className="section-kicker">ON THE CALENDAR</p>
         <h2 id="events-heading">Upcoming events</h2>
         {upcomingEvents.length ? (
@@ -445,7 +462,7 @@ export default function SpeakingPage() {
         )}
       </section>
 
-      <section className="section contact">
+      <section className="section contact" id="invite">
         <p className="section-kicker">INVITE ME TO SPEAK</p>
         <h2>Have a difficult data problem worth exploring?</h2>
         <p>Let&apos;s talk about your audience and what they need to learn.</p>
