@@ -1220,7 +1220,6 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--ink); outline-o
 .home-page {
   --proof-field: #242820;
   --proof-copy: #e2e2d9;
-  --chapter-sage: #dbe5c8;
   --chapter-light: #faf8f3;
   --chapter-stone: #e2dbce;
 }
@@ -1244,7 +1243,13 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--ink); outline-o
 /* Each chapter has its own tonal field; preserve Work and About as designed. */
 .home-page .work { background: var(--paper); }
 .home-page .about { background: var(--paper-2); }
-.home-page .statement { background: var(--chapter-sage); }
+.home-page .statement {
+  background: var(--ink);
+  color: #fff;
+}
+.home-page .statement blockquote {
+  border-top-color: rgba(255, 255, 255, .45);
+}
 .home-page .approach { background: var(--chapter-light); }
 .home-page .people { background: var(--chapter-stone); }
 .home-page .speaking { background: var(--paper); }
