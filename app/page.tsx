@@ -5,7 +5,7 @@ const SPEAKING_URL =
   "https://raw.githubusercontent.com/thepeterdoyle/thepeterdoyle-com/main/peter-doyle-speaking.JPEG";
 
 const proof = [
-  { value: "$250K+", label: "Estimated annual business impact from one redesigned workflow" },
+  { value: "~$250K", label: "Estimated annual impact from avoided staffing costs" },
   { value: "75%", label: "Reduction in data processing volume through SQL optimization" },
   { value: "10+ years", label: "Turning complex data into actionable business decisions" },
   { value: "19", label: "Technical conference and community sessions taught" },
@@ -44,52 +44,65 @@ const operatingModel = [
   },
 ];
 
+const organizations = [
+  "First Data / Fiserv",
+  "Kaiser Permanente",
+  "Elevance Health",
+  "The Home Depot",
+];
+
 const work = [
   {
     number: "01",
-    industry: "HEALTHCARE",
-    title: "Make the evidence trustworthy.",
+    industry: "OPERATIONAL DISCOVERY",
+    title: "Reveal what the business cannot see.",
     cases: [
       {
-        company: "Kaiser Permanente · Elevance Health",
+        title: "Retail · Reverse logistics",
         value: null,
-        label: "Reliable evidence for operational decisions",
-        body: "Healthcare data is often fragmented across complex systems. I investigated reporting inconsistencies, reconstructed operational workflows, reconciled data across sources, and documented the logic behind the numbers. The goal was not simply to produce an answer, but to understand whether we could trust it.",
+        label: "Understand the full lifecycle of a return",
+        body: "I investigated the journey from store return through transportation, warehouse handling, storage, vendor review and final disposition. Examining visibility gaps, product dimensions, facility capacity, dwell time and recovery value revealed opportunities to improve routing and reduce handling costs. I presented the findings and recommendations to leadership.",
+      },
+      {
+        title: "Healthcare · Complex workflows",
+        value: null,
+        label: "Make the evidence trustworthy",
+        body: "I investigated inconsistent reporting, reconstructed complex operational workflows across data sources, and documented analytical logic to distinguish genuine process errors from other operational exceptions. The goal was to understand not just the answer, but whether it could be trusted.",
       },
     ],
   },
   {
     number: "02",
-    industry: "RETAIL & ENTERPRISE ANALYTICS",
+    industry: "SYSTEM OPTIMIZATION",
     title: "Make complex systems work better.",
     cases: [
       {
-        company: "The Home Depot · Supply chain",
+        title: "Enterprise · Forecasting",
         value: "4 hrs → 7 min",
         label: "Approximate forecasting runtime",
-        body: "I reconstructed decades-old forecasting code, documented its dependencies, and redesigned it using modern SQL techniques. A process previously limited to Monday could run any day of the week.",
+        body: "I reconstructed decades-old forecasting code, documented its dependencies and redesigned it using modern SQL techniques. A process previously limited to Monday could run any day of the week.",
       },
       {
-        company: "Separate reporting project",
+        title: "Enterprise · Recurring reporting",
         value: "4–5 hrs → 6 sec",
         label: "Approximate monthly query runtime",
-        body: "I investigated a recurring, time-consuming reporting query and used indexing and SQL optimization to dramatically reduce its runtime.",
+        body: "I investigated a recurring, time-consuming reporting query and applied indexing and SQL optimization to dramatically reduce its runtime.",
       },
     ],
   },
   {
     number: "03",
-    industry: "FINANCIAL SERVICES & RETAIL",
-    title: "Turn problems into business value.",
+    industry: "BUSINESS DECISIONS",
+    title: "Turn evidence into business value.",
     cases: [
       {
-        company: "Fiserv · Operations",
-        value: "$250K+",
-        label: "Estimated annual business impact",
-        body: "I redesigned a complex work-assignment process around employee certifications, schedules, time zones and capacity. The team worked through its backlog in approximately six weeks.",
+        title: "Financial services · Operations",
+        value: "~$250K",
+        label: "Estimated annual impact from avoided staffing costs",
+        body: "I redesigned a complex work-assignment process around employee certifications, schedules, time zones and capacity. The team worked through its backlog in approximately six weeks. The annual estimate reflects projected staffing costs avoided, not booked savings.",
       },
       {
-        company: "The Home Depot · Digital advertising",
+        title: "Retail · Digital advertising",
         value: "~30 min",
         label: "Time to identify and address interruptions",
         body: "I developed analytics and visualizations to help teams pinpoint advertising interruptions and address issues in about 30 minutes rather than several hours.",
@@ -194,11 +207,18 @@ export default function Home() {
             <h2 id="work-heading">Complex problems. Practical results.</h2>
           </div>
           <p>
-            My work begins where the answers aren&apos;t obvious. Across healthcare,
-            retail and financial services, I&apos;ve investigated complex data,
-            uncovered the causes of operational problems, and built solutions
-            that help organizations make better decisions.
+            Organizations need answers to difficult questions, especially when
+            the process is poorly understood and the stakes are high. I investigate
+            how work actually happens, make the evidence visible, and give leaders
+            a clearer basis for action.
           </p>
+        </div>
+
+        <div className="portfolio-organizations" aria-label="Selected organizations">
+          <p className="portfolio-organizations-label">SELECTED ORGANIZATIONS · HEALTHCARE, RETAIL &amp; FINANCIAL SERVICES</p>
+          <ul>
+            {organizations.map((name) => <li key={name}>{name}</li>)}
+          </ul>
         </div>
 
         <div className="portfolio-list">
@@ -211,8 +231,8 @@ export default function Home() {
               </div>
               <div className={`portfolio-cases${item.cases.length === 1 ? " portfolio-cases-single" : ""}`}>
                 {item.cases.map((example) => (
-                  <div className="portfolio-case" key={example.company}>
-                    <h4>{example.company}</h4>
+                  <div className="portfolio-case" key={example.title}>
+                    <h4>{example.title}</h4>
                     <div className="portfolio-result">
                       {example.value && <strong>{example.value}</strong>}
                       <span>{example.label}</span>
@@ -224,6 +244,20 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <aside className="portfolio-industry-context" aria-label="Industry context">
+          <div>
+            <p className="portfolio-organizations-label">WHY REVERSE LOGISTICS MATTERS · U.S. RETAIL INDUSTRY</p>
+            <strong>~$850B</strong>
+          </div>
+          <p>
+            Estimated value of merchandise returned in 2025, according to the
+            {" "}<a href="https://nrf.com/research/2025-retail-returns-landscape" target="_blank" rel="noreferrer">National Retail Federation</a>.
+            This is returned merchandise value, not losses or an estimate of any
+            single company&apos;s costs. Better visibility into the process helps
+            leaders identify where value can be recovered and unnecessary costs reduced.
+          </p>
+        </aside>
+
         <div className="portfolio-footer">
           <span>THE TECHNOLOGY CHANGES. THE THINKING DOESN&apos;T.</span>
           <a href="https://www.linkedin.com/in/thepeterdoyle" target="_blank" rel="noreferrer">

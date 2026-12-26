@@ -1328,3 +1328,65 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--ink); outline-o
   .acribex-metrics dd { font-size: 48px; margin-bottom: 8px; }
   .acribex-metrics dt { max-width: none; }
 }
+
+/* Capability-led work portfolio: organizations establish context, work demonstrates capability. */
+.portfolio-organizations {
+  margin-top: 36px;
+  padding: clamp(18px, 2.6vw, 28px);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+.portfolio-organizations-label {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1.5;
+}
+.portfolio-organizations ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 12px 24px;
+  align-items: center;
+}
+.portfolio-organizations li {
+  font-size: clamp(15px, 2vw, 22px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+.portfolio-industry-context {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  gap: clamp(18px, 4vw, 44px);
+  align-items: center;
+  margin-top: 18px;
+  padding: clamp(20px, 3vw, 34px);
+  background: var(--ink);
+  color: var(--paper);
+}
+.portfolio-industry-context .portfolio-organizations-label { color: #c8c3b9; }
+.portfolio-industry-context strong {
+  display: block;
+  color: var(--signal);
+  font-size: clamp(40px, 6vw, 70px);
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+.portfolio-industry-context > p {
+  margin: 0;
+  max-width: 650px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d2cec4;
+}
+.portfolio-industry-context a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+.portfolio-industry-context a:focus-visible { outline-color: var(--signal); }
+@media (max-width: 650px) {
+  .portfolio-organizations ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-industry-context { grid-template-columns: minmax(0, 1fr); }
+}
