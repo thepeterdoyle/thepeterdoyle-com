@@ -49,29 +49,25 @@ const work = [
     company: "Fiserv",
     title: "Turned a backlog into a decision system",
     metric: "$250K+ estimated annual impact",
-    description:
-      "Reconstructed an assignment workflow through stakeholder interviews, then built SQL-driven routing logic around certifications, schedules, time zones, completion status, and reassignment rules.",
+    problem: "A complex assignment workflow required decisions about who could take which work and when.",
+    action: "Interviewed stakeholders, reconstructed the process, and built SQL-driven routing around certifications, schedules, time zones, completion status, and reassignment rules.",
+    result: "A redesigned assignment workflow with an estimated annual business impact of more than $250,000.",
   },
   {
     company: "The Home Depot",
     title: "Reduced processing while improving performance",
-    metric: "75% less volume · ~300% higher query efficiency",
-    description:
-      "Refactored legacy SQL and indexing logic while supporting supply-chain network strategy, returns analysis, logistics, store expansion, and delivery optimization.",
+    metric: "75% reduction in processing volume",
+    problem: "Legacy SQL and indexing logic created unnecessary processing in supply-chain analytics.",
+    action: "Refactored SQL and indexing while supporting network strategy, returns analysis, logistics, store expansion, and delivery optimization.",
+    result: "Reduced processing volume by 75%.",
   },
   {
     company: "Kaiser Permanente",
-    title: "Measured the process, not just the outcome",
+    title: "Made operational bottlenecks visible",
     metric: "Billion-row healthcare & financial datasets",
-    description:
-      "Mapped operational workflows and SLAs to expose bottlenecks leaders could act on, including hiring-cycle differences across clinical roles.",
-  },
-  {
-    company: "ACRIBEX",
-    title: "Building for trust in the AI era",
-    metric: "Applied R&D",
-    description:
-      "An AI-assisted document-processing architecture focused on source fidelity, structured transformation, validation, lineage, provenance, and defensible downstream analytics.",
+    problem: "Outcome measures alone did not show where operational processes were slowing down.",
+    action: "Mapped workflows and service-level agreements against healthcare and financial data, including hiring cycles across clinical roles.",
+    result: "Exposed differences in hiring-cycle timing and bottlenecks that leaders could investigate and act on.",
   },
 ];
 
@@ -83,8 +79,9 @@ export default function Home() {
           PETER <span>DOYLE</span>
         </a>
         <nav aria-label="Primary navigation">
-          <a href="#approach">Approach</a>
           <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#approach">Approach</a>
           <a className="speaking-nav-link" href="/speaking">Speaking</a>
           <a
             className="nav-cta"
@@ -102,8 +99,8 @@ export default function Home() {
           <p className="eyebrow">DATA · AI · DECISION SYSTEMS</p>
           <h1>Start with the decision.</h1>
           <p className="hero-lede">
-            I turn complex data, ambiguous business questions, and emerging
-            technology into systems that help people make better decisions.
+            I turn complex data and business problems into practical decision
+            systems that improve how organizations operate.
           </p>
           <p className="hero-method">
             Define the outcome. Find the constraint. Measure what matters.
@@ -163,6 +160,59 @@ export default function Home() {
         ))}
       </section>
 
+      <section className="section work" id="work">
+        <div className="section-heading split">
+          <div>
+            <p className="section-kicker">SELECTED WORK</p>
+            <h2>Business problems first. Technology second.</h2>
+          </div>
+          <p>
+            SQL, BI, data engineering, visualization, and AI are tools. Their
+            value is measured by what improves because they were used.
+          </p>
+        </div>
+
+        <div className="work-list">
+          {work.map((item, index) => (
+            <article className="work-card" key={item.company}>
+              <div className="work-index">0{index + 1}</div>
+              <div className="work-company">{item.company}</div>
+              <div className="work-content">
+                <h3>{item.title}</h3>
+                <dl className="case-details">
+                  <div><dt>Problem</dt><dd>{item.problem}</dd></div>
+                  <div><dt>My approach</dt><dd>{item.action}</dd></div>
+                  <div><dt>Result</dt><dd>{item.result}</dd></div>
+                </dl>
+              </div>
+              <div className="work-metric">{item.metric}</div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section about" id="about" aria-labelledby="about-heading">
+        <div className="about-lead">
+          <p className="section-kicker">ABOUT PETER</p>
+          <h2 id="about-heading">Curiosity. Evidence. Better decisions.</h2>
+        </div>
+        <div className="about-body">
+          <p>
+            I&apos;m a data and operations professional with more than a decade of
+            experience turning complex business questions into practical solutions.
+            Today, I work as an Operations Specialist at Lucid Intel, where data,
+            analytics, and machine learning inform operational decisions.
+          </p>
+          <p>
+            Before my career in data, I built a photography business. That
+            entrepreneurial experience taught me to listen, ask better questions,
+            and turn an idea into something useful. I bring the same approach to
+            data and AI today: understand the problem, test the evidence, and
+            build a solution that can be measured and trusted.
+          </p>
+        </div>
+      </section>
+
       <section className="statement section">
         <p className="section-kicker">POINT OF VIEW</p>
         <h2>Every metric has to earn its place.</h2>
@@ -218,7 +268,7 @@ export default function Home() {
         <div className="people-lead">
           <p className="section-kicker">CONTEXT MATTERS</p>
           <h2 id="people-heading">
-            The people closest to the problem are part of the data.
+            The people closest to the problem know things the data alone cannot tell us.
           </h2>
         </div>
         <div className="people-body">
@@ -239,37 +289,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section work" id="work">
-        <div className="section-heading split">
-          <div>
-            <p className="section-kicker">SELECTED WORK</p>
-            <h2>Business problems first. Technology second.</h2>
-          </div>
-          <p>
-            SQL, BI, data engineering, visualization, and AI are tools. Their
-            value is measured by what improves because they were used.
-          </p>
-        </div>
-
-        <div className="work-list">
-          {work.map((item, index) => (
-            <article className="work-card" key={item.company}>
-              <div className="work-index">0{index + 1}</div>
-              <div className="work-company">{item.company}</div>
-              <div className="work-content">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-              <div className="work-metric">{item.metric}</div>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className="section speaking" id="speaking">
         <div className="speaking-copy">
           <p className="section-kicker">SPEAKING &amp; TEACHING</p>
-          <h2>19 presentations. 10 states. One principle: make complexity useful.</h2>
+          <h2>19 sessions. 12 cities. One principle: make complexity useful.</h2>
           <p>
             I&apos;ve presented SQL, optimization, data modeling, standardization,
             and analytics practices at PASS Data Community Summit and SQL
@@ -294,22 +318,23 @@ export default function Home() {
           />
           <figcaption>
             <span>SQL · SPEAKING &amp; TEACHING</span>
-            <small>Conference and community presentations across 10 states.</small>
+            <small>17 in-person sessions across 9 states · 2 virtual sessions.</small>
           </figcaption>
         </figure>
       </section>
 
       <section className="section future">
-        <p className="section-kicker">WHAT I&apos;M BUILDING TOWARD</p>
-        <h2>
-          Applied AI and decision systems that work close to the business.
-        </h2>
+        <p className="section-kicker">WHAT I&apos;M BUILDING · APPLIED R&amp;D</p>
+        <h2>Trust starts at the source.</h2>
         <p>
-          The next generation of valuable technical professionals will move
-          between executives, users, data, systems, and models. They will
-          understand the problem before selecting the technology, identify the
-          real constraint, and build—not merely recommend. The objective is not
-          more AI. It is a better system and a better decision.
+          I&apos;m building Acribex, an AI-assisted document-processing project
+          designed to turn complex documents into structured data that people can
+          verify. The aim is to trace extracted values back to their original
+          source, validate the results, and resolve exceptions before data reaches
+          production.
+        </p>
+        <p>
+          AI should make decisions more defensible, not merely faster.
         </p>
       </section>
 
