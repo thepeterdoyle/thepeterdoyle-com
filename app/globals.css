@@ -1215,3 +1215,38 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--ink); outline-o
   .portfolio-case + .portfolio-case { border-left: 0; border-top: 1px solid var(--line); }
   .portfolio-footer { flex-direction: column; gap: 12px; }
 }
+
+/* Homepage palette: editorial chapters, with the existing lime as a signal. */
+.home-page {
+  --proof-field: #242820;
+  --proof-copy: #e2e2d9;
+  --chapter-sage: #dbe5c8;
+  --chapter-light: #faf8f3;
+  --chapter-stone: #e2dbce;
+}
+
+/* Treat the proof points as one distinct band, not as a continuation of the hero. */
+.home-page .proof-strip {
+  background: var(--proof-field);
+  color: var(--paper);
+  border-color: var(--proof-field);
+}
+.home-page .proof-item {
+  border-color: rgba(242, 239, 232, .22);
+}
+.home-page .proof-item strong {
+  color: var(--signal);
+}
+.home-page .proof-item span {
+  color: var(--proof-copy);
+}
+
+/* Each chapter has its own tonal field; preserve Work and About as designed. */
+.home-page .work { background: var(--paper); }
+.home-page .about { background: var(--paper-2); }
+.home-page .statement { background: var(--chapter-sage); }
+.home-page .approach { background: var(--chapter-light); }
+.home-page .people { background: var(--chapter-stone); }
+.home-page .speaking { background: var(--paper); }
+.home-page .future { background: var(--ink); }
+.home-page .contact { background: var(--paper-2); }

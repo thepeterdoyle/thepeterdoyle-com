@@ -100,7 +100,7 @@ const work = [
 
 export default function Home() {
   return (
-    <main>
+    <main className="home-page">
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Peter Doyle home">
           PETER <span>DOYLE</span>
